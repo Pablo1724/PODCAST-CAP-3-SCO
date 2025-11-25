@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podcast: Organizando el Caos (ETDM)</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+    background-color: #eef2f3; /* Gris muy claro */
+    color: #333;
+  }
+  .container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #34495e;
+    margin-bottom: 30px;
+    font-weight: 300;
+    font-size: 1.2rem;
+  }
+  .player-controls {
+    text-align: center;
+    margin-bottom: 30px;
+    background: #dfe6e9;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  button {
+    background-color: #2980b9; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(41, 128, 185, 0.3);
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(41, 128, 185, 0.4);
+    background-color: #1a5276;
+  }
+  button:disabled {
+    background-color: #bdc3c7;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .script {
+    background-color: #ffffff;
+    padding: 0 15px;
+  }
+  .speaker {
+    font-weight: 700;
+    color: #e67e22; /* Naranja para nombres */
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .dialogue {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    border-left: 3px solid #bdc3c7;
+    padding-left: 15px;
+  }
+  /* Imágenes temáticas */
+  .podcast-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  #status {
+    margin-top: 15px;
+    font-style: italic;
+    color: #555;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Podcast: Conexiones del Mañana</h1>
+  <div class="subtitle">Episodio 3: La Fila India de los Datos</div>
+  
+  <div class="player-controls">
+    <button id="playButton" onclick="playPodcast()">
+      <span style="margin-right: 5px;">▶️</span> Escuchar Episodio
+    </button>
+    <div id="status">Haz clic para generar el audio</div>
+  </div>
+
+  <div class="script">
+    <!-- Imagen TDM -->
+    <img src="https://placehold.co/800x300/2c3e50/ffffff?text=Multiplexación+en+Tiempo+(TDM)" alt="Esquema de Multiplexación TDM" class="podcast-img">
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> ¡Hola a todos! Hoy nos ponemos un poco más técnicos. Ingeniera Elena, ya tenemos el láser listo, pero... si mil personas quieren hablar a la vez por el mismo cable, ¿cómo evitamos que se mezclen sus voces?
+    </div>
+    
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> ¡Gran pregunta! Usamos una técnica llamada ETDM, o Multiplexación por División de Tiempo Eléctrico. Es como organizar una fila india perfecta a ultra velocidad.
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> ¿Fila india? ¿O sea, uno detrás del otro?
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> Exacto. Imagina que tienes 4 usuarios. El sistema toma un pedacito de datos del usuario 1, luego del 2, del 3 y del 4. Luego vuelve al 1. Lo hace tan rápido —millones de veces por segundo— que para el usuario parece que la conexión es continua.
+    </div>
+
+    <!-- Imagen Jerarquía Digital -->
+    <img src="https://placehold.co/800x300/2980b9/ffffff?text=Jerarquía+Digital+SDH/SONET" alt="Jerarquía Digital SDH" class="podcast-img">
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> ¡Qué locura! Pero, ¿qué pasa si alguien se atrasa en la fila?
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> ¡Caos total! Por eso la "Sincronización" es vital. Todos los relojes de la red deben marcar exactamente la misma hora. Si se desfasan un nanosegundo, le entregas el mensaje de Juan a María. Eso es lo que llamamos "Jitter" o fluctuación.
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> Entiendo. Así que ETDM es pura disciplina militar: orden, tiempo y velocidad.
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> Así es. Y gracias a estándares como SDH o SONET, podemos empaquetar miles de llamadas y datos de internet en un solo haz de luz, todo perfectamente ordenado antes de salir de viaje.
+    </div>
+  </div>
+</div>
+
+<script>
+  async function playPodcast() {
+    const btn = document.getElementById('playButton');
+    const status = document.getElementById('status');
+    
+    btn.disabled = true;
+    status.textContent = "🎙️ Generando voces con IA... espera un momento...";
+
+    try {
+      const audioData = await generateSpeech();
+      
+      if (audioData) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioBuffer = await audioCtx.decodeAudioData(audioData);
+        const source = audioCtx.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(audioCtx.destination);
+        source.start();
+        
+        status.textContent = "🔊 Reproduciendo ahora...";
+        source.onended = () => {
+            btn.disabled = false;
+            status.textContent = "✅ Reproducción finalizada. ¿Escuchar de nuevo?";
+        };
+      } else {
+        throw new Error("No se recibieron datos de audio.");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      status.textContent = "⚠️ Error al generar audio. Revisa la consola o intenta de nuevo.";
+      btn.disabled = false;
+    }
+  }
+
+  async function generateSpeech() {
+    const apiKey = ""; // Se inyecta automáticamente
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `
+Puck: ¡Hola a todos! Hoy nos ponemos un poco más técnicos. Ingeniera Elena, ya tenemos el láser listo, pero... si mil personas quieren hablar a la vez por el mismo cable, ¿cómo evitamos que se mezclen sus voces?
+Kore: ¡Gran pregunta! Usamos una técnica llamada E T D M, o Multiplexación por División de Tiempo Eléctrico. Es como organizar una fila india perfecta a ultra velocidad.
+Puck: ¿Fila india? ¿O sea, uno detrás del otro?
+Kore: Exacto. Imagina que tienes 4 usuarios. El sistema toma un pedacito de datos del usuario 1, luego del 2, del 3 y del 4. Luego vuelve al 1. Lo hace tan rápido —millones de veces por segundo— que para el usuario parece que la conexión es continua.
+Puck: ¡Qué locura! Pero, ¿qué pasa si alguien se atrasa en la fila?
+Kore: ¡Caos total! Por eso la "Sincronización" es vital. Todos los relojes de la red deben marcar exactamente la misma hora. Si se desfasan un nanosegundo, le entregas el mensaje de Juan a María. Eso es lo que llamamos "Jitter" o fluctuación.
+Puck: Entiendo. Así que E T D M es pura disciplina militar: orden, tiempo y velocidad.
+Kore: Así es. Y gracias a estándares como S D H o SONET, podemos empaquetar miles de llamadas y datos de internet en un solo haz de luz, todo perfectamente ordenado antes de salir de viaje.
+`
+        }]
+      }],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: {
+          voiceConfig: {
+            multiSpeakerVoiceConfig: {
+              speakerVoiceConfigs: [
+                { speaker: "Puck", voiceConfig: { prebuiltVoiceConfig: { voiceName: "Puck" } } }, // Alex (Host)
+                { speaker: "Kore", voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }  // Elena (Experta)
+              ]
+            }
+          }
+        }
+      }
+    };
+
+    // Retry logic
+    for (let i = 0; i < 5; i++) {
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+        const data = await response.json();
+        const base64Audio = data.candidates[0].content.parts[0].inlineData.data;
+        
+        // Convert base64 to PCM
+        const binaryString = window.atob(base64Audio);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let j = 0; j < len; j++) {
+          bytes[j] = binaryString.charCodeAt(j);
+        }
+        
+        return pcmToWav(bytes, 24000); 
+
+      } catch (e) {
+        console.error("TTS Error:", e);
+        if (i === 4) throw e;
+        await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+      }
+    }
+  }
+
+  // PCM to WAV Converter
+  function pcmToWav(pcmData, sampleRate) {
+    const numChannels = 1;
+    const bitsPerSample = 16;
+    const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+    const blockAlign = (numChannels * bitsPerSample) / 8;
+    const wavHeader = new ArrayBuffer(44);
+    const view = new DataView(wavHeader);
+
+    writeString(view, 0, 'RIFF');
+    view.setUint32(4, 36 + pcmData.length, true);
+    writeString(view, 8, 'WAVE');
+    writeString(view, 12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, byteRate, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitsPerSample, true);
+    writeString(view, 36, 'data');
+    view.setUint32(40, pcmData.length, true);
+
+    const wavBody = new Uint8Array(wavHeader.byteLength + pcmData.length);
+    wavBody.set(new Uint8Array(wavHeader), 0);
+    wavBody.set(pcmData, wavHeader.byteLength);
+
+    return wavBody.buffer;
+  }
+
+  function writeString(view, offset, string) {
+    for (let i = 0; i < string.length; i++) {
+      view.setUint8(offset + i, string.charCodeAt(i));
+    }
+  }
+</script>
+
+</body>
+</html>
